@@ -1,0 +1,158 @@
+/*
+ * Calculator UI Styling
+ * Implements responsive design with CSS variables, grid layout, and button modifiers.
+ */
+
+/* Root variables for easy theming */
+:root {
+  /* Colors */
+  --color-bg: #f5f5f5;
+  --color-primary: #ffffff;      /* button background */
+  --color-primary-hover: #e0e0e0;
+  --color-operator: #ff9500;    /* operator buttons */
+  --color-operator-hover: #e08900;
+  --color-equals: #34c759;      /* equals button */
+  --color-equals-hover: #2aa84c;
+  --color-clear: #ff3b30;       /* clear/backspace */
+  --color-clear-hover: #e03228;
+  --color-display-bg: #222222;
+  --color-display-text: #ffffff;
+  --color-shadow: rgba(0, 0, 0, 0.2);
+
+  /* Spacing */
+  --spacing-gap: 8px;
+  --spacing-padding: 16px;
+
+  /* Font sizes */
+  --font-size-display: 2rem;
+  --font-size-button: 1.25rem;
+
+  /* Dimensions */
+  --button-height: 60px;
+  --button-radius: 8px;
+}
+
+/* Global reset for consistency */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--color-bg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Calculator container */
+.calculator {
+  background: var(--color-primary);
+  max-width: 400px;
+  width: 100%;
+  margin: var(--spacing-padding);
+  padding: var(--spacing-padding);
+  border-radius: var(--button-radius);
+  box-shadow: 0 4px 12px var(--color-shadow);
+}
+
+/* Display (read‑only input) */
+.display {
+  width: 100%;
+  padding: var(--spacing-padding);
+  font-size: var(--font-size-display);
+  text-align: right;
+  background: var(--color-display-bg);
+  color: var(--color-display-text);
+  border: none;
+  border-radius: var(--button-radius);
+  margin-bottom: var(--spacing-gap);
+}
+
+.display:focus {
+  outline: none;
+}
+
+/* Buttons container */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-gap);
+}
+
+/* Base button style */
+button {
+  height: var(--button-height);
+  font-size: var(--font-size-button);
+  background: var(--color-primary);
+  color: #000;
+  border: none;
+  border-radius: var(--button-radius);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+button:hover,
+button:focus {
+  background: var(--color-primary-hover);
+  outline: none;
+  transform: translateY(-1px);
+}
+
+/* Operator buttons */
+button[data-action="operator"] {
+  background: var(--color-operator);
+  color: #fff;
+}
+
+button[data-action="operator"]:hover,
+button[data-action="operator"]:focus {
+  background: var(--color-operator-hover);
+}
+
+/* Equals button */
+button[data-action="equals"] {
+  background: var(--color-equals);
+  color: #fff;
+  grid-column: span 2; /* make it larger */
+}
+
+button[data-action="equals"]:hover,
+button[data-action="equals"]:focus {
+  background: var(--color-equals-hover);
+}
+
+/* Clear / Backspace buttons */
+button[data-action="clear"],
+button[data-action="backspace"] {
+  background: var(--color-clear);
+  color: #fff;
+}
+
+button[data-action="clear"]:hover,
+button[data-action="clear"]:focus,
+button[data-action="backspace"]:hover,
+button[data-action="backspace"]:focus {
+  background: var(--color-clear-hover);
+}
+
+/* Decimal and digit buttons keep the primary styling */
+
+/* Responsive adjustments */
+@media (max-width: 500px) {
+  :root {
+    --button-height: 50px;
+    --font-size-display: 1.5rem;
+    --font-size-button: 1rem;
+    --spacing-gap: 6px;
+    --spacing-padding: 12px;
+  }
+
+  .calculator {
+    max-width: 100%;
+    margin: 0 8px;
+  }
+}
